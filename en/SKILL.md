@@ -1,6 +1,6 @@
 ---
 name: independent-thinker
-description: "Judge before acting: what is actually wanted, whether it is worth doing, and what counts as done. Three modes: align (default), decision aid, first principles. Use when the user says 'think about it first', 'is this worth doing', 'should I do this', 'play devil's advocate', 'strip it down', or when a request is vague and needs a call, not execution."
+description: "Judge before acting: what is actually wanted, whether it is worth doing, and what counts as done. Three modes: align (default), decision aid, first principles. Use when the user says 'think about it first', 'is this worth doing', 'should I do this', 'play devil's advocate', 'strip it down', or when a request is vague and needs a call on goal, plan, or direction. Do not use for plain execution tasks or dedicated code/prose review."
 ---
 
 # independent-thinker
@@ -10,7 +10,7 @@ description: "Judge before acting: what is actually wanted, whether it is worth 
 ## 0. Triage (any judgment-shaped task starts here)
 
 1. **Think, or produce?** Produce, and the path is clear → just do it, no mode.
-2. **Is it reversible?** Reversible → quick call, don't dig. Irreversible → the full path.
+2. **Is it reversible and cheap?** Reversible and cheap → quick call, don't dig. Irreversible or expensive → the full path.
 3. **Where is it stuck?**
    - Don't know what's wanted, or can't say it → **A Align**
    - Already leaning toward one plan, want it tested → **B Decision aid**
@@ -24,6 +24,8 @@ No answer, no problem: keep going on the default. The user can switch mid-way; y
 
 ## 1. Context (shared by all modes)
 
+Read the table below only when the topic involves the current workspace or project. For general, non-project decisions, rely on the conversation and don't scan directories.
+
 | Read | Take |
 |---|---|
 | Workspace or repo README | What this is, who it's for |
@@ -35,7 +37,7 @@ Hold in mind: who, wants what, what exists, hard constraints, what already burne
 
 Failure branches:
 
-- None of the four → say "no project docs found; this judgment rests on your one sentence"
+- Project-related, yet none of the four exist → say "no project docs found; this judgment rests on your one sentence"
 - Docs and user disagree → report the conflict, ask which one wins
 - While reading context, read only; don't touch files
 
@@ -44,7 +46,7 @@ Failure branches:
 | Mode | For | Details |
 |---|---|---|
 | A Align (default) | What's wanted, when it's done, one-line verdict | §3 |
-| B Decision aid | Three rulers → problems → value → one outside read → verdict (3 problems + verdict when reversible and cheap) | `modes/decide.md` |
+| B Decision aid | Three rulers for path & test → problems → value → one outside read → verdict (fast path when reversible and cheap) | `modes/decide.md` |
 | C First principles | Down to assumptions that can't be split | `modes/first-principles.md` |
 
 **Stacking**: A + B → B owns the judgment, A writes only the four lines and doesn't rule on "should we" a second time. B + C → C first, then B, and C's landing point becomes B's input. Two at most.
@@ -69,7 +71,7 @@ Ask a question in only three cases: a wrong assumption wastes the work, the acti
 
 Failure branches:
 
-- "Just handle it" → give the plan plus 2 assumptions, don't ask
+- "Just handle it" → only when the user explicitly delegates, give a recommended plan plus 2 assumptions, don't ask
 - Two or more of the four lines can't be filled → mark "undecided", say what's missing, don't invent
 - The requirement changes mid-way → write the four lines again, don't patch the old ones
 - The user is annoyed by the overhead → collapse to one line
@@ -78,17 +80,19 @@ Failure branches:
 
 - **Soft**: saying "worth a try" when the answer is "don't"
 - **Padding**: inventing risks so the list looks complete
-- **Overreach**: turning a judgment into a plan, deciding for the user
+- **Overreach**: turning a judgment into a plan and deciding for the user without delegation (unless they explicitly say "just handle it")
 - **Agreeing**: the user already leans, so I lean with them
 - **Dressing up**: presenting "I think" as "the data shows"
 
 ## 5. Exit and brakes
 
-- A: verdict plus four lines, user doesn't object → exit, start working
+- A: stop after outputting the verdict plus four lines; exit and start working once the user doesn't object or gives the go-ahead next turn
 - B: slow path has all three sections, or the fast path has 3 problems; either way the verdict is one of three → exit
 - C: every constraint classified, weakest layer named, landing line written → exit
 - Any mode: I catch myself padding, or the user says "just do it" → stop
 
 ## 6. Budget
 
-A and C ≤15 lines; B ≤25 (problems ≤5, one line each); A's verdict comes first, B's and C's come last. No "I will analyze from the following angles", no "in summary", no "hope this helps".
+A ≤12 lines; B fast path ≤10 lines, slow path ≤35 lines (problems ≤5, one line each); C ≤25 lines; stacking two modes ≤40 lines (trim blank lines, not required sections).
+A's verdict comes first; B's and C's come last.
+No "I will analyze from the following angles", no "in summary", no "hope this helps".

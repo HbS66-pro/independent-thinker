@@ -17,7 +17,7 @@ List everything that "can't be changed", then classify each one:
 | Measured fact | measured latency, data you ran, the failure you already hit | **hard** |
 | Convention / analogy / authority | "that's how the industry does it", "the expert said", a vendor quote | **soft** |
 
-A soft constraint stays only if there's a reason that could be proven wrong. If there isn't, it moves.
+A soft constraint is movable by default; to keep it as a constraint, you must give a **verifiable causal reason** (what concrete hard consequence follows from breaking it). If none holds, it moves.
 
 ## 3. Dig down
 

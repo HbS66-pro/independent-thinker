@@ -2,15 +2,15 @@
 
 What is still missing, in rough order of how much it matters. Nothing here is a promise.
 
-## 1. No evidence it changes anything
+## 1. No controlled before/after benchmark yet
 
-The sample in the README is hand-written to show the shape. It is not a before/after.
+`examples/en.md` and `examples/zh.md` now show zero-trigger-keyword cases across bypass and all three modes, but they are single-run demonstrations rather than controlled multi-model before/after transcripts.
 
-The cheapest honest test: take two or three real tasks, run each twice (skill installed, then removed), publish both transcripts under `examples/`, and label it as one person's comparison rather than a benchmark. That will not prove causation, but it will show what the output looks like on real work, which the README cannot do today.
+The cheapest honest upgrade: take two or three real tasks, run each twice (skill installed, then removed) on at least two models, publish the raw transcripts, and label them as one person's comparison rather than a benchmark.
 
-## 2. No real transcripts
+## 2. Mode coverage in examples (done for core modes)
 
-Every mode should have one real output in `examples/`, not a mock. At the moment the only example is the compressed one in the README.
+`examples/` now covers plain-execution bypass plus Modes A, B (slow path), and C without trigger keywords. Still nice to add later: a fast-path Mode B example, a multi-option comparison (X vs Y), and a stacked mode (A+B or B+C).
 
 ## 3. The two builds can drift
 
