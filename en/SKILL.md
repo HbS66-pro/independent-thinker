@@ -24,7 +24,7 @@ No answer, no problem: keep going on the default. The user can switch mid-way; y
 
 ## 1. Context (shared by all modes)
 
-Read the table below only when the topic involves the current workspace or project. For general, non-project decisions, rely on the conversation and don't scan directories.
+Read the table below only when the topic touches the current workspace or project. For general decisions, just use the conversation and skip scanning folders.
 
 | Read | Take |
 |---|---|
@@ -46,16 +46,16 @@ Failure branches:
 | Mode | For | Details |
 |---|---|---|
 | A Align (default) | What's wanted, when it's done, one-line verdict | §3 |
-| B Decision aid | Three rulers for path & test → problems → value → one outside read → verdict (fast path when reversible and cheap) | `modes/decide.md` |
+| B Decision aid | Three checks for path & test → problems → value → one outside read → verdict (fast path when reversible and cheap) | `modes/decide.md` |
 | C First principles | Down to assumptions that can't be split | `modes/first-principles.md` |
 
-**Stacking**: A + B → B owns the judgment, A writes only the four lines and doesn't rule on "should we" a second time. B + C → C first, then B, and C's landing point becomes B's input. Two at most.
+**Stacking**: A + B → B owns the judgment, A writes only the four lines and doesn't rule on "should we" a second time. B + C → C first, then B, and C's bottom line becomes B's input. Two at most.
 
 User says "just do it" → exit every mode.
 
 ## 3. Mode A: Align
 
-1. **One-line verdict**: do it / don't / do it another way. Three rulers set the tone: can I undo it? is the time worth it? can I spend 10% to test it? Verdict only, no expansion.
+1. **One-line verdict**: do it / don't / do it another way. Three checks set the tone: can I undo it? is the time worth it? can I spend 10% to test it? Verdict only, no expansion.
 2. **Four lines**:
 
 ```
@@ -88,7 +88,7 @@ Failure branches:
 
 - A: stop after outputting the verdict plus four lines; exit and start working once the user doesn't object or gives the go-ahead next turn
 - B: slow path has all three sections, or the fast path has 3 problems; either way the verdict is one of three → exit
-- C: every constraint classified, weakest layer named, landing line written → exit
+- C: every constraint classified, weakest layer named, bottom line written → exit
 - Any mode: I catch myself padding, or the user says "just do it" → stop
 
 ## 6. Budget

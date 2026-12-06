@@ -4,7 +4,7 @@ What is still missing, in rough order of how much it matters. Nothing here is a 
 
 ## 1. No controlled before/after benchmark yet
 
-`examples/en.md` and `examples/zh.md` now show zero-trigger-keyword cases across bypass and all three modes, but they are single-run demonstrations rather than controlled multi-model before/after transcripts.
+`examples/en.md` and `examples/zh.md` now show plain-prompt cases across bypass and all three modes, but they are single-run demonstrations rather than controlled multi-model before/after transcripts.
 
 The cheapest honest upgrade: take two or three real tasks, run each twice (skill installed, then removed) on at least two models, publish the raw transcripts, and label them as one person's comparison rather than a benchmark.
 
@@ -24,7 +24,7 @@ The repo is a distribution wrapper: `en/` and `zh/`, with no `SKILL.md` at the r
 
 ## 5. Compatibility is under-documented
 
-Agent Skills is a shared format. The README says any agent that reads `SKILL.md` can load the files, then shows a single skills path. Two or three paths would cover most readers for one line each.
+Agent Skills is a shared format. The README says any agent that reads `SKILL.md` can load the files and lists two common paths, but still leaves out other tools and platform quirks.
 
 ## 6. Nothing is tested
 

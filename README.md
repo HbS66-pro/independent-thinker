@@ -47,7 +47,7 @@ Removing the old folder first avoids nesting `en/` inside an existing `independe
 
 ## Usage
 
-You do not need to memorize commands or name a mode—the skill runs §0 Triage on normal phrasing and picks the path itself:
+You do not need to memorize commands or name a mode. The skill runs §0 Triage on normal phrasing and picks the path itself:
 
 - Clear, reversible execution ("deduplicate these CSV files by id") → **bypass**, execute directly
 - Fuzzy or bloated request → **Align (Mode A)** by default
@@ -56,31 +56,31 @@ You do not need to memorize commands or name a mode—the skill runs §0 Triage 
 
 ## Example output
 
-Below is a **zero-trigger-keyword** case: the user asks directly for a risky cutover checklist, and the skill triages it as irreversible and brakes into Mode B on its own. See [examples/en.md](examples/en.md) for all four zero-trigger-keyword cases (bypass + Modes A, B, and C):
+Below is a plain prompt with no trigger words. The user asks straight for a risky cutover checklist, and the skill triages it as irreversible and stops to run Mode B first. See [examples/en.md](examples/en.md) for more examples (bypass plus Modes A, B, and C).
 
 > **User prompt:** "Next Monday at 3 a.m., we plan to shut down our three-year-old order system and cut 100% of traffic over to the new one we just finished. Write me a cutover checklist."
 
 ```text
-Mode B (Decision aid, slow path: a full stop-and-cutover is irreversible and high risk—judge it before writing a checklist).
+Mode B (Decision aid, slow path: a full stop-and-cutover is irreversible and high risk, so judge it before writing a checklist).
 
 1. The case against
 Assume failure: by 10 a.m. Monday, two hours after cutover, legacy order reconciliation fails across the board and payment webhooks keep erroring; the team tries to roll back, only to find new orders cannot be written back to the old database.
 - [breaks·3] One-shot full cutover with no dual-write or canary buffer → any dirty-data edge bug makes rollback lose live orders placed after cutover → roll out by merchant or traffic slice, or keep a reversible rollback path
-- [breaks·4] No mention of a full-volume migration rehearsal or automated reconciliation → three years of legacy nulls, quirks, and implicit states can break the new code on contact → run a full shadow migration + automated diff check before cutting traffic
+- [breaks·4] No mention of a full-volume migration rehearsal or automated reconciliation → three years of nulls, bad rows, and old edge states can break the new code right away → run a full shadow migration and automated diff check before cutting traffic
 - [breaks·4] Cutover scheduled for Monday 3 a.m., right before the weekday peak → issues found before dawn collide straight into business hours → if downtime is unavoidable, move the window to Friday night or the lowest-traffic slot
-- [rework·3] Downstream callback compatibility (payments, shipping, finance) is unconfirmed → downstream jobs fail in bulk after cutover → inventory every dependent consumer and regression-test them first
+- [rework·3] Downstream callback compatibility (payments, shipping, finance) is unconfirmed → downstream jobs fail in bulk after cutover → list every dependent consumer and regression-test them first
 
 2. The case for
-- Holds if: old and new schemas differ so sharply that dual-write engineering costs far more than a short maintenance window → value: shortest cutover path, zero throwaway sync code.
-- Holds if: full historical migration rehearsal, zero-diff reconciliation, and a tested rollback drill are already complete → value: retires three years of legacy debt in one window instead of running two systems in parallel.
-- Biggest variable: whether the new system has already passed a full-volume historical migration rehearsal and reconciliation check.
+- Holds if: old and new schemas differ so much that dual-write engineering costs far more than a short maintenance window → value: shortest cutover path, no throwaway sync code.
+- Holds if: full historical migration rehearsal, zero-diff reconciliation, and a tested rollback drill are already done → value: drops the old system in one window instead of running two systems side by side.
+- Biggest variable: whether the new system has already passed a full-volume migration rehearsal and reconciliation check.
 
 3. Outside read
-Asking straight for a cutover checklist assumes the big-bang switch is already settled. On a three-year-old order system, the real hazard is rarely the checklist steps—it is undocumented dirty data and hidden downstream hooks. If I owned this launch, I would delay a week rather than bet Monday morning without a clean full-volume reconciliation run and a proven rollback.
+Asking straight for a cutover checklist assumes the big-bang switch is already settled. On a three-year-old order system, the real hazard is rarely the checklist steps; it is undocumented dirty data and forgotten downstream hooks. If I owned this launch, I would delay a week rather than bet Monday morning without a clean full-volume reconciliation run and a proven rollback.
 
 4. Verdict
-Floor: a broken cutover with a failed rollback causes corrupted orders and a live outage—irreversible business loss.
-Verdict: do it another way—skip Monday's full cutover and run "shadow full migration + automated reconciliation + canary/reversible rollout" first; if those drills are already done, say so and I will write the full cutover checklist.
+Floor: a broken cutover with a failed rollback causes corrupted orders and a live outage, which is an irreversible business loss.
+Verdict: do it another way. Skip Monday's full cutover and run "shadow full migration + automated reconciliation + canary or reversible rollout" first. If those drills are already done, say so and I will write the full cutover checklist.
 ```
 
 In each bracket, the left side is severity (`breaks` / `rework` / `ugly`) and the right side is evidence (`1` tested, `2` documented, `3` reasoned, `4` guessed). Keeping each critique to one line is intentional.
@@ -90,7 +90,7 @@ In each bracket, the left side is severity (`breaks` / `rework` / `ugly`) and th
 ```text
 en/        SKILL.md, modes/decide.md, modes/first-principles.md
 zh/        Chinese version with the same structure
-examples/  Zero-trigger-keyword examples (en.md / zh.md, covering bypass + all three modes)
+examples/  Plain-prompt examples without trigger words (en.md / zh.md, bypass + all three modes)
 ```
 
 Align lives inside `SKILL.md` because it is the default path. The other two modes live under `modes/` so they are only loaded when needed. Keep changes synced across both `en/` and `zh/`.

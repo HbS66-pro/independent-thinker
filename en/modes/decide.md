@@ -1,24 +1,24 @@
 # Mode B: Decision aid
 
-## 0. Three rulers first (they decide how deep to go)
+## 0. Three checks first (they decide how deep to go)
 
 - **Reversibility**: if this is wrong, can I get back?
 - **Opportunity cost**: what else would this time buy?
 - **Smallest test**: can I spend 10% to find out whether it's worth doing?
 
 First two pass (reversible and cheap) → **fast path**: skip "assume failure", the case for, and outside read; output the 3 main problems (still tagged with severity and evidence) plus the floor and a one-line verdict.
-Irreversible or expensive → **slow path**: all three sections. The third ruler (smallest test) guides the next action in the verdict.
+Irreversible or expensive → **slow path**: all three sections. The third check (smallest test) guides the next action in the verdict.
 
 **User says "devil's advocate" → skip the gate, go slow path.**
 
 ## 1. The case against (worked backwards, not "what could go wrong")
 
-1. **Assume failure**: write one sentence — "By [a date], this failed, and the result was [specific bad outcome]." Past tense, force specifics.
-2. **Work back the conditions**: for that failure to happen, what had to be true? Sweep five faces: technical / process / dependencies / assumptions / people.
+1. **Assume failure**: write one sentence: "By [a date], this failed, and the result was [specific bad outcome]." Past tense, force specifics.
+2. **Work back the conditions**: for that failure to happen, what had to be true? Check five angles: technical / process / dependencies / assumptions / people.
 3. **Flip to checkpoints**: each condition, inverted, is something to verify before shipping.
 4. **Rank**: breaks > rework > ugly. That's **severity**, the first half of the bracket; evidence level is the second half.
 
-One line each: `[severity·evidence] problem → consequence → fix`, e.g. `[breaks·4] Delivery date isn't in the contract → launch slips a month → get a stamped schedule first`
+One line each: `[severity·evidence] problem → consequence → fix`, e.g. `[breaks·4] Delivery date isn't in the contract → launch slips a month → get a signed schedule first`
 
 Evidence, four levels (**tagging required**):
 
@@ -37,7 +37,7 @@ Value and feasibility only, no risks.
 
 Each: **holds if** → **value** (under X, it buys Y).
 
-Close with one line: **biggest variable** — the thing most likely to make this false.
+Close with one line: **biggest variable**, the thing most likely to break the case.
 
 ## 3. Outside read
 

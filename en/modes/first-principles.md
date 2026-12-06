@@ -17,7 +17,7 @@ List everything that "can't be changed", then classify each one:
 | Measured fact | measured latency, data you ran, the failure you already hit | **hard** |
 | Convention / analogy / authority | "that's how the industry does it", "the expert said", a vendor quote | **soft** |
 
-A soft constraint is movable by default; to keep it as a constraint, you must give a **verifiable causal reason** (what concrete hard consequence follows from breaking it). If none holds, it moves.
+A soft constraint can move by default. To keep it, name the concrete hard consequence of breaking it. If you can't, it moves.
 
 ## 3. Dig down
 
@@ -29,7 +29,7 @@ A soft constraint is movable by default; to keep it as a constraint, you must gi
 
 The one assumption whose collapse takes everything down. **Name exactly one**, and say what happens when it goes.
 
-## 5. Landing point (required, one line)
+## 5. Bottom line (required, one line)
 
 > So the key variable here is ___.
 
@@ -39,7 +39,7 @@ Then say whether it's **movable** (then move it) or a **hard constraint** (then 
 
 - Every "can't change" is classified, none left hanging
 - The weakest layer is named, with the consequence of its collapse
-- The landing line can be written
+- The bottom line can be written
 
 ## Failure branches
 
