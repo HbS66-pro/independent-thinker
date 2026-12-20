@@ -1,6 +1,6 @@
 # independent-thinker
 
-An Agent Skill that gets an AI assistant to pause and lay out a structured judgment before jumping into execution: what you actually want, whether it is worth doing, and what counts as done.
+An Agent Skill that gets an AI assistant to pause and lay out a structured judgment before jumping into execution: what you actually want, whether it is worth doing, what is fundamental, and whether a higher-leverage route exists.
 
 [中文说明](README.zh-CN.md)
 
@@ -13,6 +13,7 @@ It follows the standard Agent Skills layout (`SKILL.md` + `modes/`), so any agen
 | Align (default) | The request is still fuzzy, or you want a quick sanity check before starting | One-line verdict, followed by four lines: goal, out of scope, done criteria, and assumptions |
 | Decision aid | You already lean toward a plan (or need to compare options) and want it stress-tested | Reversibility/cost check, pre-mortem list tagged with severity and evidence, value conditions, an outsider perspective, and a verdict |
 | First principles | Discussions keep looping around surface symptoms | Work backward from the goal, split hard vs. soft constraints, locate the weakest assumption, and name the key variable |
+| Elevate (D) | You know the rough goal but are unfamiliar with the domain and only see brute-force ways | Insider bar, false premises, 2–3 high-leverage tiers that pass the landing-bill check, and a conditional recommendation |
 
 ## How it works
 
@@ -21,6 +22,7 @@ Most of the underlying techniques (pre-mortems, reversibility checks, splitting 
 1. **Commit to a verdict**: land on *do it*, *skip it*, or *do it differently*, instead of hedging with "it depends".
 2. **Tag every critique**: each issue carries a severity (`breaks` / `rework` / `ugly`) and an evidence level (`1` tested, `2` documented, `3` reasoned, `4` guessed) so guesses stay labeled as guesses.
 3. **Stop when the structure is complete**: once the required sections are filled, the agent stops rather than padding the reply with extra angles.
+4. **Price every upgrade**: Mode D tiers must pass three landing-bill gates (real path, real cost, testable sample) so big ideas stay concrete and honest.
 
 ## Install
 
@@ -53,10 +55,11 @@ You do not need to memorize commands or name a mode. The skill runs §0 Triage o
 - Fuzzy or bloated request → **Align (Mode A)** by default
 - Irreversible or high-risk plan (even if the user asks straight for a checklist), or "play devil's advocate" → **Decision aid (Mode B)**
 - Looping on surface fixes, or "strip it down" → **First principles (Mode C)**
+- Clear goal but unfamiliar domain with only a brute-force plan, or "take it up a level" / "don't let my framing limit you" → **Elevate (Mode D)**
 
 ## Example output
 
-Below is a plain prompt with no trigger words. The user asks straight for a risky cutover checklist, and the skill triages it as irreversible and stops to run Mode B first. See [examples/en.md](examples/en.md) for more examples (bypass plus Modes A, B, and C).
+Below is a plain prompt with no trigger words. The user asks straight for a risky cutover checklist, and the skill triages it as irreversible and stops to run Mode B first. See [examples/en.md](examples/en.md) for more examples (bypass plus Modes A, B, C, and D).
 
 > **User prompt:** "Next Monday at 3 a.m., we plan to shut down our three-year-old order system and cut 100% of traffic over to the new one we just finished. Write me a cutover checklist."
 
@@ -88,12 +91,12 @@ In each bracket, the left side is severity (`breaks` / `rework` / `ugly`) and th
 ## Repository layout
 
 ```text
-en/        SKILL.md, modes/decide.md, modes/first-principles.md
+en/        SKILL.md, modes/decide.md, modes/first-principles.md, modes/elevate.md
 zh/        Chinese version with the same structure
-examples/  Plain-prompt examples without trigger words (en.md / zh.md, bypass + all three modes)
+examples/  Plain-prompt examples without trigger words (en.md / zh.md, bypass + all four modes)
 ```
 
-Align lives inside `SKILL.md` because it is the default path. The other two modes live under `modes/` so they are only loaded when needed. Keep changes synced across both `en/` and `zh/`.
+Align lives inside `SKILL.md` because it is the default path. The other three modes live under `modes/` so they are only loaded when needed. Keep changes synced across both `en/` and `zh/`.
 
 ## Current gaps
 

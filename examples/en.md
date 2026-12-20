@@ -2,9 +2,9 @@
 
 [中文案例](zh.md)
 
-None of the four prompts below contain keywords like "think about it first", "play devil's advocate", or "strip it down".
+None of the five prompts below contain keywords like "think about it first", "play devil's advocate", "strip it down", or "take it up a level".
 
-The point of `independent-thinker` is not memorizing trigger phrases. It starts with §0 Triage, so the agent decides on its own when to just execute, when to pause and align (Mode A), when to stop an irreversible plan (Mode B), and when to break out of a surface loop (Mode C).
+The point of `independent-thinker` is not memorizing trigger phrases. It starts with §0 Triage, so the agent decides on its own when to just execute, when to pause and align (Mode A), when to stop an irreversible plan (Mode B), when to break out of a surface loop (Mode C), and when to offer a higher-leverage route (Mode D).
 
 ---
 
@@ -107,4 +107,41 @@ Observable result: routine changes get a real review and merge within one busine
 5. Bottom line
 > So the key variable here is the size of each PR and whether review time is formally counted in sprint capacity.
 It is movable (cap PR size and budget review time first, then decide if any reminder rule is still needed).
+```
+
+---
+
+## Case 5: Stuck on a Brute-Force Plan → Self-Triaged to Mode D (Elevate)
+
+**User prompt:**
+> Every month I combine 40 supplier Excel quotes into one master sheet. Column names are similar, just in different orders. Right now I open each file and copy-paste by hand, which takes half a day. Can you give me a copy-paste speed checklist and shortcut tips?
+
+**Typical response without the skill:** Plays along with the manual workflow and lists Excel shortcuts (`Ctrl+Tab`, Paste Values), split-screen tips, and a manual checking routine.
+
+**Output with the skill (23 lines, budget ≤30):**
+
+```text
+Mode D (Elevate: manually copy-pasting 40 similar sheets every month is a brute-force plan, so surface higher-leverage routes first).
+
+1. Insider bar
+- For repetitive, similarly structured sheets, write the mapping rule once and run it in batch instead of racing by hand. Check whether headers truly match before choosing the logic.
+- Rookie trap: indexing columns by position. One reordered supplier sheet silently shifts data into the wrong column, which is harder to catch than a manual typo.
+
+2. False premises
+- "40 files have to be opened and copied one by one" → if the fields mean the same thing, a script or query can map by header name and merge them all in one pass.
+
+3. High-leverage tiers
+Tier 1 · Light upgrade (low bar)
+- How: build a Power Query "From Folder" import in Excel, map header names once, and combine into a single master table.
+- Upside: turns half a day of monthly copy-pasting into "drop files in folder → click Refresh", taking minutes per run afterward.
+- Real cost: 1–2 hours to set up once; main snag is manually mapping inconsistent header spellings on first run.
+Tier 2 · Step-change (high ceiling)
+- How: write a Python script (`openpyxl` / `pandas`) with a header-synonym map, missing-column and total checks, and two outputs: the merged sheet plus an exception report flagging bad rows for human review.
+- Upside: beyond saving copy time, it automatically catches missing columns, dirty formats, and duplicate quotes so you only inspect flagged rows.
+- Real cost: about half a day to build and debug, plus local Python; main snag is adding new synonyms when a supplier invents a new header.
+- 10% test: run the script on the 3 most differently structured supplier files first and confirm row counts and grand totals match your manual sheet before scaling to all 40.
+
+4. Conditional recommendation and gaps
+- Recommendation: given your current setup, pick Tier 1 (no extra runtime needed; works today if layouts are mostly stable). If you are willing to spend half a day debugging a script to catch dirty data automatically every month, pick Tier 2.
+- Missing facts: how wildly do header names vary across the 40 files, and do any use merged cells or passwords? (Changes whether Power Query or Python is easier to maintain.)
 ```

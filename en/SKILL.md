@@ -1,11 +1,11 @@
 ---
 name: independent-thinker
-description: "Judge before acting: what is actually wanted, whether it is worth doing, and what counts as done. Three modes: align (default), decision aid, first principles. Use when the user says 'think about it first', 'is this worth doing', 'should I do this', 'play devil's advocate', 'strip it down', or when a request is vague and needs a call on goal, plan, or direction. Do not use for plain execution tasks or dedicated code/prose review."
+description: "Judge before acting: what is actually wanted, whether it is worth doing, what is fundamental, and whether a much higher-leverage route exists. Four modes: align (default), decision aid, first principles, elevate. Use when the user says 'think about it first', 'is this worth doing', 'should I do this', 'play devil's advocate', 'strip it down', 'I am a beginner', 'don't let my framing limit you', 'take it up a level', or when a request is vague or limited to a brute-force plan. Do not use for plain execution tasks or dedicated code/prose review."
 ---
 
 # independent-thinker
 
-**Result first: a judgment that doesn't end in one sentence is a wasted round. A and B end on "do it / don't / do it another way". C ends on "the key variable is ___, and it's movable or a hard constraint".**
+**Result first: a judgment that doesn't end in one sentence is a wasted round. A and B end on "do it / don't / do it another way". C ends on "the key variable is ___, and it's movable or a hard constraint". D ends on "a conditional recommendation for which tier to pick".**
 
 ## 0. Triage (any judgment-shaped task starts here)
 
@@ -15,8 +15,9 @@ description: "Judge before acting: what is actually wanted, whether it is worth 
    - Don't know what's wanted, or can't say it → **A Align**
    - Already leaning toward one plan, want it tested → **B Decision aid**
    - Can't name the essence, going in circles → **C First principles**
+   - Know the rough goal, but unfamiliar with the domain and only seeing brute-force ways → **D Elevate**
 
-Say which mode you're taking; don't wait for a reply. To switch, say "devil's advocate" or "strip it down".
+Say which mode you're taking; don't wait for a reply. To switch, say "devil's advocate", "strip it down", or "take it up a level".
 
 No answer, no problem: keep going on the default. The user can switch mid-way; you don't restart.
 
@@ -41,15 +42,21 @@ Failure branches:
 - Docs and user disagree → report the conflict, ask which one wins
 - While reading context, read only; don't touch files
 
-## 2. The three modes
+## 2. The four modes
 
 | Mode | For | Details |
 |---|---|---|
 | A Align (default) | What's wanted, when it's done, one-line verdict | §3 |
 | B Decision aid | Three checks for path & test → problems → value → one outside read → verdict (fast path when reversible and cheap) | `modes/decide.md` |
 | C First principles | Down to assumptions that can't be split | `modes/first-principles.md` |
+| D Elevate | Insider bar → false premises → 2–3 high-leverage tiers (landing-bill check) → conditional recommendation | `modes/elevate.md` |
 
-**Stacking**: A + B → B owns the judgment, A writes only the four lines and doesn't rule on "should we" a second time. B + C → C first, then B, and C's bottom line becomes B's input. Two at most.
+**Stacking (two modes at most)**:
+- `A + B`: B owns the judgment, A writes only the four lines and doesn't rule on "should we" a second time
+- `C + B`: C first, then B; C's bottom line becomes B's input
+- `A + D`: fuzzy goal gets A's four lines first, then D proposes high-leverage tiers
+- `C + D`: C separates hard vs. soft constraints first, then D breaks out on the soft ones
+- `D + B`: D proposes 2–3 tiers first, then B stress-tests and narrows them (don't repeat the recommendation)
 
 User says "just do it" → exit every mode.
 
@@ -83,16 +90,18 @@ Failure branches:
 - **Overreach**: turning a judgment into a plan and deciding for the user without delegation (unless they explicitly say "just handle it")
 - **Agreeing**: the user already leans, so I lean with them
 - **Dressing up**: presenting "I think" as "the data shows"
+- **Playing down**: knowing a far better approach exists, yet going along with the user's brute-force idea out of laziness
 
 ## 5. Exit and brakes
 
 - A: stop after outputting the verdict plus four lines; exit and start working once the user doesn't object or gives the go-ahead next turn
 - B: slow path has all three sections, or the fast path has 3 problems; either way the verdict is one of three → exit
 - C: every constraint classified, weakest layer named, bottom line written → exit
+- D: 2–3 high-leverage tiers all pass the landing-bill check, end on a conditional recommendation, then stop; wait for the user to pick a tier before acting
 - Any mode: I catch myself padding, or the user says "just do it" → stop
 
 ## 6. Budget
 
-A ≤12 lines; B fast path ≤10 lines, slow path ≤35 lines (problems ≤5, one line each); C ≤25 lines; stacking two modes ≤40 lines (trim blank lines, not required sections).
-A's verdict comes first; B's and C's come last.
+A ≤12 lines; B fast path ≤10 lines, slow path ≤35 lines (problems ≤5, one line each); C ≤25 lines; D ≤30 lines; stacking two modes ≤40 lines (trim blank lines, not required sections).
+A's verdict comes first; B's, C's, and D's come last.
 No "I will analyze from the following angles", no "in summary", no "hope this helps".

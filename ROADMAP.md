@@ -4,13 +4,13 @@ What is still missing, in rough order of how much it matters. Nothing here is a 
 
 ## 1. No controlled before/after benchmark yet
 
-`examples/en.md` and `examples/zh.md` now show plain-prompt cases across bypass and all three modes, but they are single-run demonstrations rather than controlled multi-model before/after transcripts.
+`examples/en.md` and `examples/zh.md` now show plain-prompt cases across bypass and all four modes, but they are single-run demonstrations rather than controlled multi-model before/after transcripts.
 
 The cheapest honest upgrade: take two or three real tasks, run each twice (skill installed, then removed) on at least two models, publish the raw transcripts, and label them as one person's comparison rather than a benchmark.
 
 ## 2. Mode coverage in examples (done for core modes)
 
-`examples/` now covers plain-execution bypass plus Modes A, B (slow path), and C without trigger keywords. Still nice to add later: a fast-path Mode B example, a multi-option comparison (X vs Y), and a stacked mode (A+B or B+C).
+`examples/` now covers plain-execution bypass plus Modes A, B (slow path), C, and D without trigger keywords. Still nice to add later: a fast-path Mode B example, a multi-option comparison (X vs Y), and a stacked mode (A+B, C+B, or A+D).
 
 ## 3. The two builds can drift
 
@@ -36,5 +36,5 @@ No check that the frontmatter parses, that the files referenced from `SKILL.md` 
 
 ## Not planned
 
-- More modes, or a library of mental models. The bet is on output discipline, not depth.
+- Turning this into a sprawling library of mental models. Keep the core set tight at four modes; the bet stays on output discipline, not catalog size.
 - Copying text from other skill repos. Methods are fair game; sentences are not.
